@@ -39,7 +39,8 @@ Plataforma modular em **Python 3.11 + SQLite** que demonstra na prática os pila
 - **Arquitetura Medallion:** camada **Bronze** (`weather_raw_bronze`), **Silver** (`weather_data` com migração idempotente), **Quarentena** (`weather_quarantine`), **Linhagem** (`etl_runs`) e **Views Gold** analíticas e de governança.
 - **Data Quality Gate:** motor com 9 regras de contrato (completude, faixas físicas, consistência térmica e geografia Brasil), cálculo de *quality score* e isolamento automático de inconsistências.
 - **Artefatos Formais de Governança:** [Catálogo YAML](https://github.com/robertonortem/weather-analytics-platform/blob/main/governance/data_catalog.yaml) validado em CI, [Glossário de Negócios](https://github.com/robertonortem/weather-analytics-platform/blob/main/governance/business_glossary.md), [Linhagem](https://github.com/robertonortem/weather-analytics-platform/blob/main/governance/data_lineage.md) e [Matriz de Classificação & LGPD](https://github.com/robertonortem/weather-analytics-platform/blob/main/governance/data_classification.md).
-- **Segurança & DataOps:** criptografia **Fernet (AES-128 + HMAC-SHA256 / PBKDF2 100k)** ([SECURITY.md](https://github.com/robertonortem/weather-analytics-platform/blob/main/SECURITY.md)), *retry* com backoff exponencial, margem FinOps de cota diária, suíte `pytest` e **GitHub Actions CI**.
+- **Ciclo de Vida do Dado:** camada Bronze *append-only* (trigger SQLite) e **política de retenção executável** lida do catálogo, com modo simulação antes do expurgo.
+- **Segurança & DataOps:** credenciais via variável de ambiente ou cofre local **Fernet (AES-128 + HMAC-SHA256 / PBKDF2 100k)** ([SECURITY.md](https://github.com/robertonortem/weather-analytics-platform/blob/main/SECURITY.md)), *retry* com backoff exponencial, margem FinOps de cota diária, suíte `pytest` e **GitHub Actions CI**.
 
 ---
 
